@@ -11,6 +11,10 @@
 
 `self.their_airing_anime` = a set used to store MyAnimeList IDs of anime which, according to ***the Jikan API***, have a status of `Currently Airing`. Used in the `DBPopulate.updateAiringAnime` function.
 
+`self.inappropriate_ratings`: a list of ratings which are considered not school appropriate
+
+`self.inappropriate_genres`: a list of genres which are considered not school appropriate
+
 `self.response` = Initially `None`. Used to store a response from the Jikan API.
 
 
@@ -51,7 +55,9 @@ Based on the anime instance `anime_instance`, this function will:
 * Get the anime title and store it in `my_anime_name`.
 
 * Decide if we are not going to add the anime to our database by checking the following criteria
-	* If the rating of the anime is not school appropriate, it will move onto the next anime.
+	* If the rating of the anime is in `self.inappropriate_ratings`, it will move onto the next anime.
+	* If any of the genres of the anime are in `self.inappropriate_genres`, it will move onto the next anime
+		* Also, we store the names of all the genres of the anime in a list called `genre_list` for later
 	* If the anime has less than 5000 MyAnimeList "members", it will move onto the next anime. 
 
 * Get the "aired from" and "aired to" dates of the anime, if any, and store them in `my_from_date` and `my_to_date` respectively.
@@ -84,9 +90,7 @@ Based on the anime instance `anime_instance`, this function will:
 	* If no, create a new `Anime` object and update the same fields as above based on the API response.
 	
 * Then, do the genre procedure:
-	* Initialize a list called `genre_list`.
-	* Append all genre names in `anime_instance["genres"]` to this list.
-	* For each genre name in `genre_list`:
+	* For each genre name in `genre_list` (we made this list all the way at the beginning when we were deciding if the genres were school appropriate):
 		* Check if a `Genre` object with `genre` as the given genre name exists.
 			* If yes, simply print that it already exists.
 			* If no, create a new `Genre` object where `genre` is the given genre name.
