@@ -110,10 +110,10 @@ Based on the anime instance `anime_instance`, this function will:
 This function adds many anime from the Jikan API ["getTopAnime" endpoint](https://docs.api.jikan.moe/#tag/top/operation/getTopAnime "Jikan REST API v4 Docs") to our database, using the `DBPopulate.addAnime` function. It is meant to be run one time to initially fill our database with anime.
 
 ### Parameters
-`pages` (default: `5`) : an integer which represents how many pages of anime in the API will be added. Each page on the Jikan API contains 25 anime. (Just because a page is added does not mean 25 anime will be added - an anime may not be school appropriate or popular enough.)
-`min_characters` (default: `10`): minimum amount of characters to associate with the anime, if `add_characters` is `True`.
-`min_side_characters` (default: `5`): minimum amount of side characters to associate with the anime, if `add_characters` is `True`.
-`add_characters` (default: `False`): will create characters/associate characters to anime if `True`. **Warning: adding characters will take 25 times as long as not adding them, because you will need to do 1 API request per anime.**
+-`pages` (default: `5`) : an integer which represents how many pages of anime in the API will be added. Each page on the Jikan API contains 25 anime. (Just because a page is added does not mean 25 anime will be added - an anime may not be school appropriate or popular enough.)
+-`min_characters` (default: `10`): minimum amount of characters to associate with the anime, if `add_characters` is `True`.
+-`min_side_characters` (default: `5`): minimum amount of side characters to associate with the anime, if `add_characters` is `True`.
+-`add_characters` (default: `False`): will create characters/associate characters to anime if `True`. **Warning: adding characters will take 25 times as long as not adding them, because you will need to do 1 API request per anime.**
 
 ### What it does
 * For `page_num` in `range(1,pages+1)`:
